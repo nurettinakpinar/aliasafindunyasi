@@ -1,0 +1,21 @@
+services:
+  game:
+    image: nginx:alpine
+    volumes:
+      - ./index.html:/usr/share/nginx/html/index.html:ro
+      - ./fotos:/usr/share/nginx/html/fotos:ro
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - sync
+    restart: unless-stopped
+
+  sync:
+    build: ./server
+    restart: unless-stopped
+
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    command: tunnel --url http://game:80
+    depends_on:
+      - game
+    restart: unless-stopped

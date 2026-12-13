@@ -1,0 +1,9 @@
+{
+  "name": "aliasaf-sync",
+  "private": true,
+  "version": "1.0.0",
+  "main": "server.js",
+  "dependencies": {
+    "ws": "^8.17.0"
+  }
+}
